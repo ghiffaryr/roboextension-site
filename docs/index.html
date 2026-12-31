@@ -263,6 +263,38 @@
       color: var(--muted);
     }
 
+    /* ── WHAT'S NEW ── */
+    .whats-new {
+      background: var(--bg);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1px solid #e1e7ef;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .news-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--blue);
+    }
+
+    .news-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     /* ── HOW IT WORKS ── */
     .steps {
       display: flex;
@@ -1037,6 +1069,7 @@
       <span>RoboExtension</span>
     </a>
     <ul class="nav-links">
+      <li><a href="#whats-new">What&rsquo;s New</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#demo">Demo</a></li>
       <li><a href="#performance">Performance</a></li>
@@ -1058,16 +1091,46 @@
       automatic retry, and SSD-optimized multi-threading.</p>
     <div class="badge-row">
       <span class="badge">Windows 10 / 11 (64-bit)</span>
-      <span class="badge">SSD and HDD support</span>
-      <span class="badge">System tray application</span>
+      <span class="badge">SSD, HDD and WSL support</span>
+      <span class="badge">Right-click, toolbar, keyboard &amp; drag-and-drop</span>
       <span class="badge">14-day free trial</span>
     </div>
     <a class="btn-hero"
       href="https://github.com/ghiffaryr/RoboExtension-site/releases/latest/download/RoboExtension-Setup.exe">
       Download Free Trial
-      <span>RoboExtension-Setup.exe &nbsp;&middot;&nbsp; Version 1.0.0 &nbsp;&middot;&nbsp; 14 days, all features</span>
+      <span>RoboExtension-Setup.exe &nbsp;&middot;&nbsp; Version 1.0.1 &nbsp;&middot;&nbsp; 14 days, all features</span>
     </a>
     <p class="trial-note">No credit card required.</p>
+  </section>
+
+  <!-- ── WHAT'S NEW ── -->
+  <section id="whats-new" class="whats-new">
+    <p class="section-label">New release</p>
+    <h2 class="section-title">What&rsquo;s new in 1.0.1</h2>
+    <p class="section-sub">Full Windows Explorer integration, now with reliable WSL symlink handling.</p>
+    <div class="news-grid">
+      <div class="news-card">
+        <h3>Full Explorer integration</h3>
+        <p>RoboExtension now intercepts Explorer&rsquo;s built-in copy, move and delete operations from the
+          right-click context menu, the Explorer command bar, keyboard shortcuts and drag-and-drop &mdash;
+          no custom menu entries required.</p>
+      </div>
+      <div class="news-card">
+        <h3>WSL symlink copy &amp; delete</h3>
+        <p>Copying and deleting WSL directories with Linux symlinks is now reliable, including pnpm
+          <code>node_modules</code> trees with directory symlinks, file symlinks and dangling symlinks.</p>
+      </div>
+      <div class="news-card">
+        <h3>SSD, HDD &amp; WSL ready</h3>
+        <p>Explorer integration works across local SSD/HDD volumes and WSL2 paths. WSL delete is always
+          permanent (the Recycle Bin is not available for WSL) with a clear confirmation dialog.</p>
+      </div>
+      <div class="news-card">
+        <h3>One-click tray control</h3>
+        <p>The system tray <strong>Enabled</strong> toggle now switches both keyboard hooks and Explorer
+          integration on or off instantly, so you can return to native Explorer behavior at any time.</p>
+      </div>
+    </div>
   </section>
 
   <!-- ── FEATURES ── -->
@@ -1084,10 +1147,10 @@
             <rect x="2" y="7" width="20" height="12" rx="2" />
             <path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M6 15h12" />
           </svg></div>
-        <h3>Keyboard Shortcuts</h3>
-        <p>Ctrl+C, Ctrl+X, Ctrl+V, Delete and Shift+Delete work seamlessly in Windows Explorer. Copy and move operations
-          use an adaptive engine that automatically selects the optimal transfer path for each scenario.
-          Delete operations are significantly faster than Explorer on large file counts.</p>
+        <h3>Full Windows Explorer Integration</h3>
+        <p>Right-click context menu, Explorer command bar, keyboard shortcuts and drag-and-drop all route through
+          RoboExtension. No custom menu clutter &mdash; Explorer&rsquo;s own built-in Copy, Cut, Paste and Delete
+          commands run through the adaptive engine tuned for real-world Windows workloads.</p>
       </div>
       <div class="feat-card">
         <div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
@@ -1173,11 +1236,10 @@
             <line x1="12" y1="2" x2="12" y2="9" />
             <line x1="6" y1="9" x2="18" y2="9" />
           </svg></div>
-        <h3>Keyboard Shortcut Integration</h3>
-        <p>Copy, cut, paste, and delete are intercepted directly from your existing Explorer keyboard shortcuts. Copy
-          and move use an adaptive engine that automatically selects the optimal transfer path. Delete
-          processes the file tree efficiently in bulk, which is significantly faster than Explorer on large file counts.
-        </p>
+        <h3>Instant Tray On/Off Control</h3>
+        <p>A single <strong>Enabled</strong> toggle in the system tray controls both keyboard hooks and Explorer
+          integration. Disable it at any time to return immediately to Windows&rsquo; native file operations; enable it
+          again to route every supported Explorer operation through RoboExtension.</p>
       </div>
       <div class="feat-card">
         <div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
@@ -1188,9 +1250,10 @@
             <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
           </svg></div>
         <h3>Two-Mode Delete</h3>
-        <p><strong>Delete</strong> moves items to the Recycle Bin. <strong>Shift+Delete</strong> removes items
-          permanently. Both modes skip the "Discovering items" enumeration delay present in Windows Explorer by scanning
-          the file tree up front.</p>
+        <p><strong>Delete</strong> moves items to the Recycle Bin and <strong>Shift+Delete</strong> removes items
+          permanently. WSL paths are always permanently deleted with a clear confirmation because Windows does not
+          provide a Recycle Bin for WSL. Both modes skip Explorer&rsquo;s &ldquo;Discovering items&rdquo; delay by
+          scanning the file tree up front.</p>
       </div>
       <div class="feat-card">
         <div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
@@ -1208,12 +1271,11 @@
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg></div>
-        <h3>WSL Symlink Copy</h3>
-        <p>Windows Explorer silently drops files when copying WSL paths that contain Linux directory symlinks,
-          producing an incomplete result with no error. RoboExtension resolves every symlink target through WSL's own
-          path resolver before scanning, so the full tree is copied correctly. Particularly useful for pnpm
-          <code>node_modules</code> inside WSL, where deep symlink graphs are the norm.
-        </p>
+        <h3>WSL Symlink Copy &amp; Delete</h3>
+        <p>Windows Explorer silently drops files when copying WSL paths that contain Linux symlinks and fails on
+          some symlink entries during delete. RoboExtension resolves symlink targets through WSL&rsquo;s own path
+          resolver for copy and removes directory, file and dangling symlinks safely through WSL for delete &mdash;
+          ideal for pnpm <code>node_modules</code> trees.</p>
       </div>
     </div>
   </section>
@@ -1233,9 +1295,9 @@
       <div class="step">
         <div class="step-num">2</div>
         <h3>Use Windows Explorer as normal</h3>
-        <p>Keyboard shortcuts work exactly as before. RoboExtension intercepts the
-          operations and routes copies and moves through a proprietary adaptive engine tuned for real-world Windows
-          workloads.</p>
+        <p>Keyboard shortcuts, the right-click context menu, the Explorer command bar and drag-and-drop work exactly as
+          before. RoboExtension intercepts the built-in file operations and routes copy, move and delete through its
+          adaptive engine.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
